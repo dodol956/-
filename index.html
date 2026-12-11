@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10131b">
+<meta name="description" content="현실의 미션을 완료하고 경험치를 쌓는 RPG 자기관리 앱">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<title>LEVEL UP</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">⚡</div><div><b>LEVEL UP</b><small>REAL LIFE RPG</small></div></div>
+    <div class="online"><i></i> YOUR JOURNEY</div>
+  </header>
+
+  <main>
+    <section class="hero panel">
+      <div class="hero-top">
+        <div><p class="eyebrow">CURRENT RANK</p><h1>LV. <span id="level">1</span></h1><p class="rank" id="rank">초보 모험가</p></div>
+        <div class="avatar" id="avatar">🧑‍🚀</div>
+      </div>
+      <div class="xp-label"><span>NEXT LEVEL</span><strong><span id="levelXp">0</span> / 200 XP</strong></div>
+      <div class="progress"><span id="xpBar"></span></div>
+      <div class="total-row"><span>TOTAL EXPERIENCE</span><b id="totalXp">0 XP</b></div>
+    </section>
+
+    <section class="stats">
+      <div class="panel stat"><span>🎯</span><strong id="doneCount">0/4</strong><small>완료한 미션</small></div>
+      <div class="panel stat"><span>📈</span><strong id="completion">0%</strong><small>오늘의 달성률</small></div>
+    </section>
+
+    <nav class="tabs" aria-label="앱 메뉴">
+      <button class="tab active" data-tab="quests">⚔️ 미션</button>
+      <button class="tab" data-tab="shop">🛍️ 상점</button>
+      <button class="tab" data-tab="profile">👤 내 정보</button>
+    </nav>
+
+    <section id="quests" class="page active">
+      <div class="section-heading"><div><p class="eyebrow">DAILY CHALLENGE</p><h2>오늘의 미션</h2></div><span class="pill" id="remaining">4개 남음</span></div>
+      <div id="questList" class="quest-list"></div>
+      <form id="questForm" class="add-form panel">
+        <label for="questInput">새로운 미션</label>
+        <div class="add-row"><input id="questInput" maxlength="50" placeholder="예: 수학 문제 5개 풀기" required><button class="primary" type="submit">＋ 추가</button></div>
+        <small>새 미션은 완료 시 50 XP를 얻어.</small>
+      </form>
+      <div class="quote panel"><span>🏆</span><div><b>작은 성취가 큰 변화를 만든다.</b><p id="motivation">오늘도 한 단계 성장해 보자.</p></div></div>
+    </section>
+
+    <section id="shop" class="page">
+      <div class="section-heading"><div><p class="eyebrow">REWARD STORE</p><h2>보상 상점</h2></div><span class="pill" id="wallet">0 XP 보유</span></div>
+      <p class="muted">미션으로 모은 경험치를 사용해 캐릭터를 꾸며봐.</p>
+      <div class="shop-grid" id="shopGrid"></div>
+    </section>
+
+    <section id="profile" class="page">
+      <div class="section-heading"><div><p class="eyebrow">PLAYER PROFILE</p><h2>내 성장 기록</h2></div></div>
+      <div class="profile-card panel"><div class="big-avatar" id="profileAvatar">🧑‍🚀</div><h2 id="profileRank">초보 모험가</h2><p class="muted">꾸준히 도전하는 플레이어</p><div class="profile-stats"><div><b id="profileLevel">1</b><small>LEVEL</small></div><div><b id="profileXp">0</b><small>TOTAL XP</small></div><div><b id="profileDone">0</b><small>QUESTS</small></div></div></div>
+      <div class="panel settings"><h3>데이터 관리</h3><p class="muted">진행 상황은 이 기기의 브라우저에 자동 저장돼.</p><button id="resetBtn" class="danger">진행 상황 초기화</button></div>
+    </section>
+  </main>
+  <footer>LEVEL UP <span>·</span> YOUR LIFE, YOUR GAME</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "LEVEL UP - Real Life RPG",
+  "short_name": "LEVEL UP",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10131b",
+  "theme_color": "#10131b",
+  "description": "현실의 미션을 완료하고 경험치를 쌓는 RPG 자기관리 앱",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
